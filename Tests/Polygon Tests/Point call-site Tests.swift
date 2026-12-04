@@ -1,3 +1,4 @@
+import Ordinal
 import Point
 import Polygon
 import Tagged
@@ -30,7 +31,7 @@ extension `Point call-site Tests` {
             let b = Position(_unchecked: Point(x: 1, y: 0))
             let c = Position(_unchecked: Point(x: 0, y: 1))
             let polygon = Polygon(a, b, c)
-            let edge: Segment<Position> = polygon.edge(at: 2)
+            let edge: Segment<Position> = polygon.edge(at: 2 as Ordinal)
             let reversed: Polygon<Position> = polygon.reversed
             #expect(edge.end == a)
             #expect(reversed.vertices == [a, c, b])

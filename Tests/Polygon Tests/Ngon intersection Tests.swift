@@ -9,7 +9,7 @@ enum `Ngon intersection Tests` {}
 extension `Ngon intersection Tests` {
     @Suite
     struct `A ray crosses a triangle where its weights put the point` {
-        static let triangle = Ngon<3, Point<3, Double>>(Point(x: 0, y: 0, z: 0), Point(x: 4, y: 0, z: 0), Point(x: 0, y: 4, z: 0))
+        static let triangle = Polygon<Point<3, Double>>.Ngon<3>(Point(x: 0, y: 0, z: 0), Point(x: 4, y: 0, z: 0), Point(x: 0, y: 4, z: 0))
 
         static func ray(_ origin: Point<3, Double>, _ direction: Vector<3, Double>) throws -> Ray<Point<3, Double>, Vector<3, Double>> {
             try Ray(origin: origin, direction: direction)

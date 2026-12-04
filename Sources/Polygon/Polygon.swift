@@ -1,11 +1,8 @@
-@_exported public import Segment
+public import Ordinal
+public import Segment
 
 public struct Polygon<Point> {
     public let vertices: [Point]
-
-    public enum Error: Swift::Error, Equatable, Sendable {
-        case insufficientVertices
-    }
 
     public init(vertices: [Point]) throws(Error) {
         guard vertices.count >= 3 else { throw .insufficientVertices }
@@ -16,13 +13,20 @@ public struct Polygon<Point> {
 extension Polygon {
     public var vertexCount: Int { vertices.count }
 
-    public func edge(at index: Int) -> Segment<Point> {
+    /// The edge from the vertex at `position` to the next vertex, the last edge closing back to the first.
+    public func edge(at position: Ordinal) -> Segment<Point> {
+        let index = Int(bitPattern: position)
         precondition(vertices.indices.contains(index), "Polygon vertex index out of bounds")
-        let next = index == vertices.count - 1 ? 0 : index + 1
+        let next = (index + 1) % vertices.count
         return Segment(from: vertices[index], to: vertices[next])
     }
 
-    public var edges: [Segment<Point>] { vertices.indices.map { edge(at: $0) } }
+    @available(*, deprecated, message: "rewrite: edge(at: Ordinal(UInt($0)))")
+    public func edge(at index: Int) -> Segment<Point> {
+        edge(at: Ordinal(UInt(index)))
+    }
+
+    public var edges: [Segment<Point>] { vertices.indices.map { edge(at: Ordinal(UInt($0))) } }
 
     public var reversed: Self {
         Self(validated: [vertices[0]] + vertices.dropFirst().reversed())

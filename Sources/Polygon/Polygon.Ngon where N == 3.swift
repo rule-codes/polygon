@@ -2,7 +2,7 @@ public import Point
 public import Ray
 public import Vector
 
-extension Ngon where N == 3 {
+extension Polygon.Ngon where N == 3 {
     /// The triangle with these three vertices in order. Three vertices are always a triangle, so nothing is checked.
     public init(_ first: Point, _ second: Point, _ third: Point) {
         self.init(validated: Polygon(first, second, third))
