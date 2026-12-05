@@ -1,3 +1,4 @@
+import Ordinal
 import Polygon
 import Testing
 
@@ -8,7 +9,7 @@ extension `Polygon Tests` {
     struct `Polygon contracts` {
         @Test(arguments: [[], [1], [1, 2]])
         func `Fewer than three vertices are rejected with the owned error`(_ vertices: [Int]) {
-            do {
+            do throws(Polygon<Int>.Error) {
                 _ = try Polygon(vertices: vertices)
                 Issue.record("Expected insufficient vertices to fail")
             } catch {
@@ -27,7 +28,7 @@ extension `Polygon Tests` {
                     Segment(from: "c", to: "d"), Segment(from: "d", to: "a"),
                 ]
             )
-            #expect(polygon.edge(at: 3) == Segment(from: "d", to: "a"))
+            #expect(polygon.edge(at: 3 as Ordinal) == Segment(from: "d", to: "a"))
         }
 
         @Test
@@ -37,7 +38,7 @@ extension `Polygon Tests` {
             #expect(collapsed.edges.allSatisfy { $0.start == $0.end })
             let explicitClosure = try Polygon(vertices: [1, 2, 3, 1])
             #expect(explicitClosure.vertexCount == 4)
-            #expect(explicitClosure.edge(at: 3) == Segment(from: 1, to: 1))
+            #expect(explicitClosure.edge(at: 3 as Ordinal) == Segment(from: 1, to: 1))
         }
 
         @Test
@@ -86,7 +87,7 @@ extension `Polygon Tests` {
         func `Mapping stops in traversal order and propagates the typed failure`() {
             enum Failure: Swift.Error { case rejected }
             var visited: [Int] = []
-            do {
+            do throws(Failure) {
                 _ = try Polygon(1, 2, 3).map { (vertex: Int) throws(Failure) -> Int in
                     visited.append(vertex)
                     if vertex == 2 { throw .rejected }
