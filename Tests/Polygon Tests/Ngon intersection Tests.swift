@@ -21,7 +21,7 @@ extension `Ngon intersection Tests` {
             #expect(crossing.parameter == 2.5)
             #expect(crossing.weights == Vector([0.25, 0.25, 0.5]))
             let corners = Self.triangle.vertices
-            let weighted = (0..<3).map { corners[$0].coordinates.scaled(by: crossing.weights[$0]) }.reduce(.zero, +)
+            let weighted = (0..<3).map { corners[$0].coordinates.scaled(by: crossing.weights[Ordinal(UInt($0))]) }.reduce(.zero, +)
             #expect(weighted == Vector([1, 2, 0]))
         }
 
