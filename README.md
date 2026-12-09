@@ -1,6 +1,6 @@
 # polygon
 
-Use this package when you need a closed polygon as an ordered cycle of at least three vertices of any point type, with no arithmetic, equality or ordering required of the points. Start from `Polygon<Point>`. Use `Polygon<Point>.Ngon<N>` when the vertex count is part of the type, such as a triangle or quadrilateral. For a single edge, use `Segment<Point>` from swift-segment. A triangle of `Point<3, Scalar>` from swift-point says where a `Ray` from swift-ray crosses it.
+Use this package when you need a closed polygon as an ordered cycle of at least three vertices of any point type, with no arithmetic, equality or ordering required of the points. Start from `Polygon<Point>`. Use `Polygon<Point>.Ngon<N>` when the vertex count is part of the type, such as a triangle or quadrilateral. For a single edge, use `Segment<Point>` from segment. A triangle of `Point<3, Scalar>` from point says where a `Ray` from ray crosses it.
 
 ## Laws
 
