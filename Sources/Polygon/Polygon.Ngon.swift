@@ -1,5 +1,4 @@
 extension Polygon {
-    /// A polygon whose vertex count `N` is part of its type, such as a triangle or a quadrilateral.
     public struct Ngon<let N: Int> {
         public let polygon: Polygon<Point>
 

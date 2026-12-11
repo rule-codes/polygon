@@ -13,7 +13,6 @@ public struct Polygon<Point> {
 extension Polygon {
     public var vertexCount: Int { vertices.count }
 
-    /// The edge from the vertex at `position` to the next vertex, the last edge closing back to the first.
     public func edge(at position: Ordinal) -> Segment<Point> {
         let index = Int(bitPattern: position)
         precondition(vertices.indices.contains(index), "Polygon vertex index out of bounds")
