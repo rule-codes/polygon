@@ -62,13 +62,23 @@ extension Polygon {
 
     @inlinable
     public init(_ first: Point, _ second: Point, _ third: Point, _ remaining: Point...) {
+        self.init(validated: Self.vertices(first, second, third, remaining))
+    }
+
+    @inlinable
+    public init(_ first: Point, _ second: Point, _ third: Point, remaining: [Point]) {
+        self.init(validated: Self.vertices(first, second, third, remaining))
+    }
+
+    @inlinable
+    static func vertices(_ first: Point, _ second: Point, _ third: Point, _ remaining: [Point]) -> [Point] {
         var vertices: [Point] = []
         vertices.reserveCapacity(3 + remaining.count)
         vertices.append(first)
         vertices.append(second)
         vertices.append(third)
         vertices.append(contentsOf: remaining)
-        self.vertices = vertices
+        return vertices
     }
 
     @usableFromInline

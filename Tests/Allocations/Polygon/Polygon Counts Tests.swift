@@ -5,11 +5,19 @@
 
     extension Allocations {
         static let triangle = Polygon<Int>(1, 2, 3)
+        static let rest = [4, 5]
 
         @Test
         func `Polygon.init(_:_:_:_:) builds the vertex array it keeps`() {
             Self.record("Polygon.init(_:_:_:_:)", expected: 1) {
                 Benchmark.consume(Polygon<Int>(1, 2, 3, 4))
+            }
+        }
+
+        @Test
+        func `Polygon.init(_:_:_:remaining:) builds the vertex array it keeps`() {
+            Self.record("Polygon.init(_:_:_:remaining:)", expected: 1) {
+                Benchmark.consume(Polygon<Int>(1, 2, 3, remaining: Self.rest))
             }
         }
 

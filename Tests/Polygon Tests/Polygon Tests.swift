@@ -19,6 +19,13 @@ extension `Polygon Tests` {
         }
 
         @Test
+        func `Three vertices and an array of the rest build without try`() {
+            let polygon = Polygon("a", "b", "c", remaining: ["d", "e"])
+            #expect(polygon.vertices == ["a", "b", "c", "d", "e"])
+            #expect(Polygon(1, 2, 3, remaining: []) == Polygon(1, 2, 3))
+        }
+
+        @Test
         func `Natural construction preserves vertices and implicit closure`() {
             let polygon = Polygon("a", "b", "c", "d")
             #expect(polygon.vertexCount == 4)
