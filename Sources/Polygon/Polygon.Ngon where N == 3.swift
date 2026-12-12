@@ -3,8 +3,9 @@ public import Ray
 public import Vector
 
 extension Polygon.Ngon where N == 3 {
+    @inlinable
     public init(_ first: Point, _ second: Point, _ third: Point) {
-        self.init(validated: Polygon(first, second, third))
+        self.init(validated: Polygon(validated: [first, second, third]))
     }
 
     @inlinable

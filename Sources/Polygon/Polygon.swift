@@ -13,6 +13,7 @@ public struct Polygon<Point> {
 extension Polygon {
     public var vertexCount: Int { vertices.count }
 
+    @inlinable
     public func edge(at position: Ordinal) -> Segment<Point> {
         let index = Int(bitPattern: position)
         precondition(vertices.indices.contains(index), "Polygon vertex index out of bounds")
@@ -25,12 +26,24 @@ extension Polygon {
         edge(at: Ordinal(UInt(index)))
     }
 
-    public var edges: [Segment<Point>] { vertices.indices.map { edge(at: Ordinal(UInt($0))) } }
-
-    public var reversed: Self {
-        Self(validated: [vertices[0]] + vertices.dropFirst().reversed())
+    @inlinable
+    public var edges: [Segment<Point>] {
+        var result: [Segment<Point>] = []
+        result.reserveCapacity(vertices.count)
+        for index in vertices.indices { result.append(edge(at: Ordinal(UInt(index)))) }
+        return result
     }
 
+    @inlinable
+    public var reversed: Self {
+        var result: [Point] = []
+        result.reserveCapacity(vertices.count)
+        result.append(vertices[0])
+        result.append(contentsOf: vertices.dropFirst().reversed())
+        return Self(validated: result)
+    }
+
+    @inlinable
     public func map<Result, Failure: Swift::Error>(
         _ transform: (Point) throws(Failure) -> Result
     ) throws(Failure) -> Polygon<Result> {
@@ -47,11 +60,19 @@ extension Polygon: Sendable where Point: Sendable {}
 
 extension Polygon {
 
+    @inlinable
     public init(_ first: Point, _ second: Point, _ third: Point, _ remaining: Point...) {
-        self.vertices = [first, second, third] + remaining
+        var vertices: [Point] = []
+        vertices.reserveCapacity(3 + remaining.count)
+        vertices.append(first)
+        vertices.append(second)
+        vertices.append(third)
+        vertices.append(contentsOf: remaining)
+        self.vertices = vertices
     }
 
-    private init(validated vertices: [Point]) { self.vertices = vertices }
+    @usableFromInline
+    init(validated vertices: [Point]) { self.vertices = vertices }
 }
 
 #if !hasFeature(Embedded)

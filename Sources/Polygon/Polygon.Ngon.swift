@@ -54,6 +54,7 @@ extension Polygon.Ngon {
         self.polygon = polygon
     }
 
+    @usableFromInline
     init(validated polygon: Polygon<Point>) { self.polygon = polygon }
 }
 
