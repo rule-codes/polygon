@@ -21,11 +21,6 @@ extension Polygon {
         return Segment(from: vertices[index], to: vertices[next])
     }
 
-    @available(*, deprecated, message: "rewrite: edge(at: Ordinal(UInt($0)))")
-    public func edge(at index: Int) -> Segment<Point> {
-        edge(at: Ordinal(UInt(index)))
-    }
-
     @inlinable
     public var edges: [Segment<Point>] {
         var result: [Segment<Point>] = []

@@ -57,6 +57,3 @@ extension Polygon.Ngon {
     @usableFromInline
     init(validated polygon: Polygon<Point>) { self.polygon = polygon }
 }
-
-@available(*, deprecated, message: "rewrite: Polygon<$1>.Ngon<$0>")
-public typealias Ngon<let N: Int, Point> = Polygon<Point>.Ngon<N>
