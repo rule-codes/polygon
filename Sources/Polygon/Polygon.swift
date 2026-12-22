@@ -16,7 +16,7 @@ extension Polygon {
     @inlinable
     public func edge(at position: Ordinal) -> Segment<Point> {
         let index = Int(bitPattern: position)
-        precondition(vertices.indices.contains(index), "Polygon vertex index out of bounds")
+        precondition(vertices.indices.contains(index))
         let next = (index + 1) % vertices.count
         return Segment(from: vertices[index], to: vertices[next])
     }
