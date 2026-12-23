@@ -37,5 +37,25 @@ extension `Ngon intersection Tests` {
             #expect(Self.triangle.intersection(with: try Self.ray(Point(x: 3, y: 3, z: 1), Vector([0, 0, -1]))) == nil)
             #expect(Self.triangle.intersection(with: try Self.ray(Point(x: 1, y: 1, z: 1), Vector([0, 0, 1]))) == nil)
         }
+
+        @Test
+        func `A ray through the edge or the corner that triangles share crosses one of them`() throws {
+            let ring = (-12...12).map { step in
+                let half = Double(step) / 7
+                return Point(x: 0.4 * (1 - half * half) / (1 + half * half), y: 0.8 * half / (1 + half * half), z: -0.05)
+            }
+            let fan = zip(ring, ring.dropFirst()).map { Polygon<Point<3, Double>>.Ngon<3>(Point(x: 0, y: 0, z: 0), $0, $1) }
+            for (index, corner) in ring.enumerated().dropFirst().dropLast() {
+                for step in 1..<40 {
+                    let share = Double(step) / 41
+                    for lean in [-0.3, -0.1, 0, 0.07, 0.21] {
+                        let direction = Vector([lean * corner.coordinates[0], lean * corner.coordinates[1], -1])
+                        let origin = Point(coordinates: corner.coordinates.scaled(by: share) - direction.scaled(by: 1.3))
+                        let ray = try Self.ray(origin, direction)
+                        #expect(fan.contains { $0.intersection(with: ray) != nil }, "corner \(index), \(share) of the way, lean \(lean)")
+                    }
+                }
+            }
+        }
     }
 }

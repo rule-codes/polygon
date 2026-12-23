@@ -1,3 +1,4 @@
+public import Ordinal
 public import Point
 public import Ray
 public import Vector
@@ -12,22 +13,25 @@ extension Polygon.Ngon where N == 3 {
     public func intersection<Scalar: BinaryFloatingPoint>(
         with ray: Ray<Point, Vector<3, Scalar>>
     ) -> (parameter: Scalar, weights: Vector<3, Scalar>)? where Point == Point::Point<3, Scalar> {
+        let direction = ray.direction
+        let (x, y, z) = (abs(direction[0]), abs(direction[1]), abs(direction[2]))
+        let axes: (Ordinal, Ordinal, Ordinal) = z >= x && z >= y ? (0, 1, 2) : y >= x ? (2, 0, 1) : (1, 2, 0)
+        let slope = (direction[axes.0] / direction[axes.2], direction[axes.1] / direction[axes.2])
+        func seen(_ corner: Point) -> (Scalar, Scalar, depth: Scalar) {
+            let from = corner.coordinates - ray.origin.coordinates
+            let depth = from[axes.2]
+            return (from[axes.0] - slope.0 * depth, from[axes.1] - slope.1 * depth, depth / direction[axes.2])
+        }
         let corners = vertices
-        let origin = corners[0].coordinates
-        let first = corners[1].coordinates - origin
-        let second = corners[2].coordinates - origin
-        let p = ray.direction.cross(second)
-        let determinant = first.dot(p)
-        guard determinant != 0 else { return nil }
-        let inverse = 1 / determinant
-        let offset = ray.origin.coordinates - origin
-        let u = offset.dot(p) * inverse
-        guard u >= 0, u <= 1 else { return nil }
-        let q = offset.cross(first)
-        let v = ray.direction.dot(q) * inverse
-        guard v >= 0, u + v <= 1 else { return nil }
-        let parameter = second.dot(q) * inverse
+        let (a, b, c) = (seen(corners[0]), seen(corners[1]), seen(corners[2]))
+        let u = c.0 * b.1 - c.1 * b.0
+        let v = a.0 * c.1 - a.1 * c.0
+        let w = b.0 * a.1 - b.1 * a.0
+        guard (u >= 0 && v >= 0 && w >= 0) || (u <= 0 && v <= 0 && w <= 0) else { return nil }
+        let whole = u + v + w
+        guard whole != 0 else { return nil }
+        let parameter = (u * a.depth + v * b.depth + w * c.depth) / whole
         guard parameter >= 0 else { return nil }
-        return (parameter, Vector([1 - u - v, u, v]))
+        return (parameter, Vector([u / whole, v / whole, w / whole]))
     }
 }
