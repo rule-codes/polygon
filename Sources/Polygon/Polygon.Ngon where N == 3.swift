@@ -1,4 +1,3 @@
-public import Ordinal
 public import Point
 public import Ray
 public import Vector
@@ -15,7 +14,7 @@ extension Polygon.Ngon where N == 3 {
     ) -> (parameter: Scalar, weights: Vector<3, Scalar>)? where Point == Point::Point<3, Scalar> {
         let direction = ray.direction
         let (x, y, z) = (abs(direction[0]), abs(direction[1]), abs(direction[2]))
-        let axes: (Ordinal, Ordinal, Ordinal) = z >= x && z >= y ? (0, 1, 2) : y >= x ? (2, 0, 1) : (1, 2, 0)
+        let axes: (Finite.Ordinal<3>, Finite.Ordinal<3>, Finite.Ordinal<3>) = z >= x && z >= y ? (0, 1, 2) : y >= x ? (2, 0, 1) : (1, 2, 0)
         let slope = (direction[axes.0] / direction[axes.2], direction[axes.1] / direction[axes.2])
         func seen(_ corner: Point) -> (Scalar, Scalar, depth: Scalar) {
             let from = corner.coordinates - ray.origin.coordinates
