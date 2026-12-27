@@ -32,6 +32,7 @@ extension `Ngon Tests` {
             let polygon = Polygon(1, 1, 2, 3)
             let quadrilateral = try Polygon<Int>.Ngon<4>(polygon)
             #expect(quadrilateral.polygon == polygon)
+            #expect(quadrilateral.corners == (1, 1, 2, 3))
             #expect(Set([quadrilateral, quadrilateral]).count == 1)
             #expect(throws: Polygon<Int>.Ngon<3>.Error.invalidVertexCount) { try Polygon<Int>.Ngon<3>(polygon) }
         }

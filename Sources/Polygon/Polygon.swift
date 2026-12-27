@@ -14,6 +14,9 @@ extension Polygon {
     public var vertexCount: Int { vertices.count }
 
     @inlinable
+    public var first: Point { vertices[0] }
+
+    @inlinable
     public func edge(at position: Ordinal) -> Segment<Point> {
         let index = Int(bitPattern: position)
         precondition(vertices.indices.contains(index))
@@ -33,7 +36,7 @@ extension Polygon {
     public var reversed: Self {
         var result: [Point] = []
         result.reserveCapacity(vertices.count)
-        result.append(vertices[0])
+        result.append(first)
         result.append(contentsOf: vertices.dropFirst().reversed())
         return Self(validated: result)
     }
