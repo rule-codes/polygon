@@ -38,11 +38,10 @@ extension Polygon.Ngon: Sendable where Point: Sendable {}
     }
     extension Polygon.Ngon: Decodable where Point: Decodable {
         public init(from decoder: any Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            let polygon = try container.decode(Polygon<Point>.self)
+            let polygon = try Polygon<Point>(from: decoder)
             do { try self.init(polygon) } catch {
                 throw DecodingError.dataCorruptedError(
-                    in: container,
+                    in: try decoder.singleValueContainer(),
                     debugDescription: "Expected exactly \(N) vertices and at least three"
                 )
             }

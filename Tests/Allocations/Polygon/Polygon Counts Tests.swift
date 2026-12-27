@@ -1,7 +1,11 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Foundation
+    import Point
     import Polygon
+    import Ray
     import Testing
+    import Vector
 
     extension Allocations {
         static let triangle = Polygon<Int>(1, 2, 3)
@@ -42,5 +46,30 @@
             }
         }
 
+        @Test
+        func `Polygon.Ngon.corners reads the vertices in place`() throws {
+            let quadrilateral = try Polygon<Int>.Ngon<4>(vertices: [1, 2, 3, 4])
+            Self.record("Polygon.Ngon.corners", expected: 0) {
+                Benchmark.consume(quadrilateral.corners)
+            }
+        }
+
+        @Test
+        func `Polygon.Ngon.intersection(with:) stays on the stack`() throws {
+            let triangle = Polygon<Point<3, Double>>.Ngon<3>(Point(x: 0, y: 0, z: 0), Point(x: 4, y: 0, z: 0), Point(x: 0, y: 4, z: 0))
+            let ray = try Ray(origin: Point(x: 1.0, y: 2.0, z: 5.0), direction: Vector([0.0, 0.0, -2.0]))
+            Self.record("Polygon.Ngon.intersection(with:)", expected: 0) {
+                Benchmark.consume(triangle.intersection(with: ray))
+            }
+        }
+
+        @Test
+        func `Polygon.Ngon.init(from:) decodes the vertices once`() {
+            let decoder = JSONDecoder()
+            let data = Data("[1,2,3]".utf8)
+            Self.record("Polygon.Ngon.init(from:)", expected: 18) {
+                do { Benchmark.consume(try decoder.decode(Polygon<Int>.Ngon<3>.self, from: data)) } catch {}
+            }
+        }
     }
 #endif
