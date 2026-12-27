@@ -17,18 +17,21 @@ extension Polygon {
     public var first: Point { vertices[0] }
 
     @inlinable
-    public func edge(at position: Ordinal) -> Segment<Point> {
-        let index = Int(bitPattern: position)
-        precondition(vertices.indices.contains(index))
-        let next = (index + 1) % vertices.count
-        return Segment(from: vertices[index], to: vertices[next])
+    public func edge(at position: Ordinal) -> Segment<Point>? {
+        guard let index = Int(exactly: position), index < vertices.count else { return nil }
+        return Segment(from: vertices[index], to: vertices.dropFirst(index + 1).first ?? first)
     }
 
     @inlinable
     public var edges: [Segment<Point>] {
         var result: [Segment<Point>] = []
         result.reserveCapacity(vertices.count)
-        for index in vertices.indices { result.append(edge(at: Ordinal(UInt(index)))) }
+        var start = first
+        for end in vertices.dropFirst() {
+            result.append(Segment(from: start, to: end))
+            start = end
+        }
+        result.append(Segment(from: start, to: first))
         return result
     }
 

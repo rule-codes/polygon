@@ -1,12 +1,15 @@
+public import Vector
+
 extension Polygon {
     public struct Ngon<let N: Int> {
         public let polygon: Polygon<Point>
 
         public init(vertices: [Point]) throws(Error) {
-            guard N >= 3, vertices.count == N else { throw .invalidVertexCount }
-            do {
-                self.polygon = try Polygon(vertices: vertices)
+            let polygon: Polygon<Point>
+            do throws(Polygon<Point>.Error) {
+                polygon = try Polygon(vertices: vertices)
             } catch { throw .invalidVertexCount }
+            try self.init(polygon)
         }
     }
 }
@@ -35,13 +38,12 @@ extension Polygon.Ngon: Sendable where Point: Sendable {}
     }
     extension Polygon.Ngon: Decodable where Point: Decodable {
         public init(from decoder: any Decoder) throws {
-            let polygon = try Polygon<Point>(from: decoder)
+            let container = try decoder.singleValueContainer()
+            let polygon = try container.decode(Polygon<Point>.self)
             do { try self.init(polygon) } catch {
-                throw DecodingError.dataCorrupted(
-                    .init(
-                        codingPath: decoder.codingPath,
-                        debugDescription: "Expected exactly \(N) vertices and at least three"
-                    )
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Expected exactly \(N) vertices and at least three"
                 )
             }
         }
@@ -50,8 +52,13 @@ extension Polygon.Ngon: Sendable where Point: Sendable {}
 
 extension Polygon.Ngon {
     public init(_ polygon: Polygon<Point>) throws(Error) {
-        guard N >= 3, polygon.vertexCount == N else { throw .invalidVertexCount }
+        guard polygon.vertexCount == N else { throw .invalidVertexCount }
         self.polygon = polygon
+    }
+
+    @inlinable
+    func vertex(_ position: Finite.Ordinal<N>) -> Point {
+        polygon.vertices[Int(bitPattern: position.underlying)]
     }
 
     @usableFromInline

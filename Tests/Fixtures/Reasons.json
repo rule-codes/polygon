@@ -1,37 +1,23 @@
 [
   {
-    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
-    "digest": "860a7898dd12e610-5be6ee50c40b9c3e",
+    "place": "Sources/Polygon/Polygon.Ngon where N == 3.swift intersection call",
+    "digest": "5b607c51b8651e8d-caebd8e72e810e9a",
     "claim": "safe",
-    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
-    "writer": 9906
+    "reason": "Scalar is a BinaryFloatingPoint type in this declaration, whose differences round and never trap; the minus of a vector takes the difference of each pair of components and does nothing else that can stop.",
+    "writer": 9742
   },
   {
-    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
-    "digest": "7c6b766c0851dbc7-5be6ee50c40b9c3e",
+    "place": "Sources/Polygon/Polygon.Ngon.swift vertex index",
+    "digest": "a02f554f2c4c231e-ad229b57645df87d",
     "claim": "safe",
-    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
-    "writer": 9906
-  },
-  {
-    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
-    "digest": "b12d2c4cd2269cce-5be6ee50c40b9c3e",
-    "claim": "safe",
-    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
-    "writer": 9906
-  },
-  {
-    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
-    "digest": "fe1f92f7f4725105-5be6ee50c40b9c3e",
-    "claim": "safe",
-    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
-    "writer": 9906
+    "reason": "The position is a Finite.Ordinal<N>, so it lies below N, and the polygon has N vertices: Ngon.init(_:) refuses any other count, Ngon.init(vertices:) goes through it, and init(validated:) is given only the three points of an Ngon<3>, or a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
+    "writer": 9742
   },
   {
     "place": "Sources/Polygon/Polygon.swift first index",
-    "digest": "d84981cdf95142d6-38c72ec737e85bb4",
+    "digest": "d84981cdf95142d6-0e40182c1789fa56",
     "claim": "safe",
-    "reason": "Polygon.init(vertices:) throws below three vertices, and init(validated:) is given only an array that Self.vertices built from three points and more, or a mapped or reversed array of a polygon, which keeps the count.",
-    "writer": 9906
+    "reason": "Polygon.init(vertices:) throws below three vertices, and init(validated:) is given only an array that Self.vertices built from three points and more, the three points of an Ngon<3>, or a mapped or reversed array of a polygon, which keeps the count.",
+    "writer": 9742
   }
 ]

@@ -49,6 +49,17 @@ extension `Polygon Tests` {
             #expect(explicitClosure.edge(at: 3 as Ordinal) == Segment(from: 1, to: 1))
         }
 
+        @Test(arguments: [3, 4, Ordinal(UInt(Int.max)), Ordinal(UInt.max)])
+        func `A position past the last vertex starts no edge`(_ position: Ordinal) {
+            #expect(Polygon(1, 2, 3).edge(at: position) == nil)
+        }
+
+        @Test
+        func `The edge at each position is that element of the edges`() {
+            let polygon = Polygon(1, 2, 3, 4)
+            #expect(polygon.edges.indices.map { polygon.edge(at: Ordinal(UInt($0))) } == polygon.edges)
+        }
+
         @Test
         func `Reversal preserves the first vertex and reverses every edge`() {
             let polygon = Polygon(1, 2, 3, 4)

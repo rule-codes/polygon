@@ -38,6 +38,24 @@ extension `Ngon intersection Tests` {
             #expect(Self.triangle.intersection(with: try Self.ray(Point(x: 1, y: 1, z: 1), Vector([0, 0, 1]))) == nil)
         }
 
+        @Test(arguments: [0, 1, 2], [false, true])
+        func `The crossing is the same along each axis and for either order of the vertices`(turns: Int, isReversed: Bool) throws {
+            func turned(_ vector: Vector<3, Double>) -> Vector<3, Double> {
+                (0..<turns).reduce(vector) { turned, _ in Vector([turned[2], turned[0], turned[1]]) }
+            }
+            let turnedTriangle = Self.triangle.map { Point(coordinates: turned($0.coordinates)) }
+            let triangle = isReversed ? turnedTriangle.reversed : turnedTriangle
+            let ray = try Self.ray(Point(coordinates: turned(Vector([1, 2, 5]))), turned(Vector([0, 0, -2])))
+            let crossing = try #require(triangle.intersection(with: ray))
+            #expect(crossing.parameter == 2.5)
+            #expect(crossing.weights == (isReversed ? Vector([0.25, 0.5, 0.25]) : Vector([0.25, 0.25, 0.5])))
+        }
+
+        @Test
+        func `A ray in the plane of the triangle crosses nothing`() throws {
+            #expect(Self.triangle.intersection(with: try Self.ray(Point(x: -1, y: 1, z: 0), Vector([1, 0, 0]))) == nil)
+        }
+
         @Test
         func `A ray through the edge or the corner that triangles share crosses one of them`() throws {
             let ring = (-12...12).map { step in

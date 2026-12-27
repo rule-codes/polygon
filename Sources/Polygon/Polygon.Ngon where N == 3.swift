@@ -13,7 +13,7 @@ extension Polygon.Ngon where N == 3 {
         with ray: Ray<Point, Vector<3, Scalar>>
     ) -> (parameter: Scalar, weights: Vector<3, Scalar>)? where Point == Point::Point<3, Scalar> {
         let direction = ray.direction
-        let (x, y, z) = (abs(direction[0]), abs(direction[1]), abs(direction[2]))
+        let (x, y, z) = (direction[0].magnitude, direction[1].magnitude, direction[2].magnitude)
         let axes: (Finite.Ordinal<3>, Finite.Ordinal<3>, Finite.Ordinal<3>) = z >= x && z >= y ? (0, 1, 2) : y >= x ? (2, 0, 1) : (1, 2, 0)
         let slope = (direction[axes.0] / direction[axes.2], direction[axes.1] / direction[axes.2])
         func seen(_ corner: Point) -> (Scalar, Scalar, depth: Scalar) {
@@ -21,8 +21,7 @@ extension Polygon.Ngon where N == 3 {
             let depth = from[axes.2]
             return (from[axes.0] - slope.0 * depth, from[axes.1] - slope.1 * depth, depth / direction[axes.2])
         }
-        let corners = vertices
-        let (a, b, c) = (seen(corners[0]), seen(corners[1]), seen(corners[2]))
+        let (a, b, c) = (seen(vertex(0)), seen(vertex(1)), seen(vertex(2)))
         let u = c.0 * b.1 - c.1 * b.0
         let v = a.0 * c.1 - a.1 * c.0
         let w = b.0 * a.1 - b.1 * a.0
