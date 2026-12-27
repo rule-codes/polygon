@@ -1,0 +1,37 @@
+[
+  {
+    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
+    "digest": "860a7898dd12e610-5be6ee50c40b9c3e",
+    "claim": "safe",
+    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
+    "writer": 9906
+  },
+  {
+    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
+    "digest": "7c6b766c0851dbc7-5be6ee50c40b9c3e",
+    "claim": "safe",
+    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
+    "writer": 9906
+  },
+  {
+    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
+    "digest": "b12d2c4cd2269cce-5be6ee50c40b9c3e",
+    "claim": "safe",
+    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
+    "writer": 9906
+  },
+  {
+    "place": "Sources/Polygon/Polygon.Ngon where N == 4.swift corners index",
+    "digest": "fe1f92f7f4725105-5be6ee50c40b9c3e",
+    "claim": "safe",
+    "reason": "Ngon.init(vertices:) and Ngon.init(_:) let only a polygon with N vertices through, N is 4 here, and init(validated:) is given only a mapped or reversed polygon of an Ngon<N>, which keeps the count.",
+    "writer": 9906
+  },
+  {
+    "place": "Sources/Polygon/Polygon.swift first index",
+    "digest": "d84981cdf95142d6-38c72ec737e85bb4",
+    "claim": "safe",
+    "reason": "Polygon.init(vertices:) throws below three vertices, and init(validated:) is given only an array that Self.vertices built from three points and more, or a mapped or reversed array of a polygon, which keeps the count.",
+    "writer": 9906
+  }
+]
