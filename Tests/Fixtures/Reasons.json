@@ -1,12 +1,5 @@
 [
   {
-    "place": "Sources/Polygon/Polygon.Ngon where N == 3.swift intersection call",
-    "digest": "5b607c51b8651e8d-caebd8e72e810e9a",
-    "claim": "safe",
-    "reason": "Scalar is a BinaryFloatingPoint type in this declaration, whose differences round and never trap; the minus of a vector takes the difference of each pair of components and does nothing else that can stop.",
-    "writer": 9742
-  },
-  {
     "place": "Sources/Polygon/Polygon.Ngon.swift vertex index",
     "digest": "a02f554f2c4c231e-ad229b57645df87d",
     "claim": "safe",
